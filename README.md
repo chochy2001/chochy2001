@@ -219,7 +219,7 @@ These stats are generated from selected `chochy2001` and `CAPDESIS` repositories
 
 ![tracked repos: 33](https://img.shields.io/badge/tracked%20repos-33-0f766e?style=flat-square) ![private: 27](https://img.shields.io/badge/private-27-7c3aed?style=flat-square) ![public: 6](https://img.shields.io/badge/public-6-0369a1?style=flat-square) ![stars: 6](https://img.shields.io/badge/stars-6-ca8a04?style=flat-square) ![forks: 0](https://img.shields.io/badge/forks-0-64748b?style=flat-square) ![tracked commits: 16389](https://img.shields.io/badge/tracked%20commits-16389-be123c?style=flat-square)
 
-**Stack mix:** **Dart** 50% · **Go** 13% · **PHP** 12% · **JavaScript** 10% · **Python** 5% · **Shell** 3%
+**Stack mix:** **Dart** 51% · **Go** 13% · **PHP** 12% · **JavaScript** 10% · **Python** 5% · **Shell** 3%
 
 **Product pulse:**
 - 🧭 **Ingeniería Tracker** — 7 repos · 7 private · Dart, Go, Python · updated Dec 03, 2026
