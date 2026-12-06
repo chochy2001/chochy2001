@@ -252,11 +252,11 @@ _Latest tracked repo update: Dec 06, 2026._
 
 - 🛠️ **CAPDESIS/CapTienda** · private · updated Dec 06, 2026
 - 🛠️ **CAPDESIS/capmenu** · private · updated Dec 06, 2026
-- 🛠️ **CAPDESIS/IngenieriaTracker-Meta** · private · updated Dec 06, 2026
-- 🛠️ **CAPDESIS/ingetracker-community-core** · private · updated Dec 06, 2026
 - 🛠️ **CAPDESIS/BasesDatosIngenieriaTracker** · private · updated Dec 06, 2026
 - 🛠️ **CAPDESIS/IngenieriaTrackerFree** · private · updated Dec 06, 2026
 - 🛠️ **CAPDESIS/IngeTrackerBackend** · private · updated Dec 06, 2026
+- 🛠️ **CAPDESIS/IngenieriaTracker-Meta** · private · updated Dec 06, 2026
+- 🛠️ **CAPDESIS/ingetracker-community-core** · private · updated Dec 06, 2026
 - 🛠️ **CAPDESIS/artipublimexLanding** · private · updated Dec 06, 2026
 - 🛠️ **CAPDESIS/captienda_landing** · private · updated Dec 06, 2026
 - 🛠️ **CAPDESIS/captienda_landing** · private · updated Dec 06, 2026
