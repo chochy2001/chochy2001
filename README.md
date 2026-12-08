@@ -252,8 +252,8 @@ _Latest tracked repo update: Dec 08, 2026._
 
 - 🛠️ **CAPDESIS/CapTienda** · private · updated Dec 08, 2026
 - 🛠️ **CAPDESIS/capmenu** · private · updated Dec 08, 2026
-- 🛠️ **CAPDESIS/CapmenuBack** · private · updated Dec 08, 2026
 - 🛠️ **CAPDESIS/CapmenuProject** · private · updated Dec 08, 2026
+- 🛠️ **CAPDESIS/CapmenuBack** · private · updated Dec 08, 2026
 - 🛠️ **CAPDESIS/IngenieriaTracker-Meta** · private · updated Dec 08, 2026
 - 🛠️ **CAPDESIS/captienda_landing** · private · updated Dec 08, 2026
 - 🛠️ **CAPDESIS/captienda_landing** · private · updated Dec 08, 2026
