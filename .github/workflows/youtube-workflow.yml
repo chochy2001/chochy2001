@@ -1,12 +1,12 @@
 # 2026-05-19: reverted to ubuntu-latest — chochy2001 personal repos
 # cannot use CAPDESIS org-scoped self-hosted runners. YouTube poll is
-# a single feed parse + README inject, runs every 15 min on cloud
+# a single feed parse + README inject, runs hourly on cloud (was every 15 min until 2026-12-10)
 # without burdening the VPS runners.
 name: Latest YouTube Videos
 
 on:
   schedule:
-    - cron: "7,22,37,52 * * * *"
+    - cron: "37 * * * *"
   workflow_dispatch:
   repository_dispatch:
     types:
