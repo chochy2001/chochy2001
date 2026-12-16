@@ -253,12 +253,12 @@ _Latest tracked repo update: Dec 16, 2026._
 - 🛠️ **CAPDESIS/IngeTrackerBackend** · private · updated Dec 16, 2026
 - 🛠️ **CAPDESIS/CapmenuProject** · private · updated Dec 16, 2026
 - 🛠️ **CAPDESIS/lo_mas_fresh** · private · updated Dec 16, 2026
-- 🛠️ **CAPDESIS/CapTienda** · private · updated Dec 16, 2026
-- 🛠️ **CAPDESIS/capdesis_pos_backend** · private · updated Dec 16, 2026
-- 🛠️ **CAPDESIS/CapmenuBackend** · private · updated Dec 16, 2026
-- 🛠️ **CAPDESIS/CapmenuBack** · private · updated Dec 16, 2026
-- 🛠️ **CAPDESIS/CapLiving** · private · updated Dec 16, 2026
 - 🛠️ **CAPDESIS/IngenieriaTrackerPro** · private · updated Dec 16, 2026
+- 🛠️ **CAPDESIS/CapdesisWebLanding** · private · updated Dec 16, 2026
 - 🛠️ **CAPDESIS/IngenieriaTracker-Meta** · private · updated Dec 16, 2026
+- 🛠️ **CAPDESIS/CapdesisWeb** · private · updated Dec 16, 2026
+- 🛠️ **CAPDESIS/CapmenuBack** · private · updated Dec 16, 2026
+- 🛠️ **CAPDESIS/capmenu** · private · updated Dec 16, 2026
+- 🛠️ **CAPDESIS/CapLiving** · private · updated Dec 16, 2026
 
 <!-- PRIVATE-ACTIVITY:END -->
