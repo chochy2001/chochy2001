@@ -252,13 +252,13 @@ _Latest tracked repo update: Dec 22, 2026._
 
 - 🛠️ **CAPDESIS/IngenieriaTracker-Meta** · private · updated Dec 22, 2026
 - 🛠️ **CAPDESIS/IngeTrackerBackend** · private · updated Dec 22, 2026
+- 🛠️ **CAPDESIS/IngenieriaTrackerPro** · private · updated Dec 22, 2026
+- 🛠️ **CAPDESIS/IngenieriaTrackerFree** · private · updated Dec 22, 2026
+- 🛠️ **CAPDESIS/CapmenuApps** · private · updated Dec 22, 2026
+- 🛠️ **CAPDESIS/ingetracker-schedule-core** · private · updated Dec 22, 2026
+- 🛠️ **CAPDESIS/CapdesisWebLanding** · private · updated Dec 22, 2026
+- 🛠️ **CAPDESIS/formulaeapps** · private · updated Dec 22, 2026
 - 🛠️ **CAPDESIS/lo_mas_fresh** · private · updated Dec 22, 2026
 - 🛠️ **CAPDESIS/CapLiving** · private · updated Dec 22, 2026
-- 🛠️ **CAPDESIS/CapTienda** · private · updated Dec 22, 2026
-- 🛠️ **CAPDESIS/formulaeapps** · private · updated Dec 22, 2026
-- 🛠️ **CAPDESIS/capmenu** · private · updated Dec 22, 2026
-- 🛠️ **CAPDESIS/ingetracker-community-core** · private · updated Dec 22, 2026
-- 🛠️ **CAPDESIS/IngenieriaTrackerFree** · private · updated Dec 22, 2026
-- 🛠️ **CAPDESIS/IngenieriaTrackerPro** · private · updated Dec 22, 2026
 
 <!-- PRIVATE-ACTIVITY:END -->
