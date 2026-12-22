@@ -238,11 +238,11 @@ _Latest tracked repo update: Dec 22, 2026._
 ## 📺 Latest YouTube Videos
 
 <!-- YOUTUBE:START -->
+- [Jardín de ecos | Coco York · Viaje de luz en 360° 3D a 60 fps](https://www.youtube.com/watch?v=Sh9dh4yqF1Y)
+- [El tercer golpe | Coco York · Terror en 360° 3D a 60 fps](https://www.youtube.com/watch?v=Z7Z2J5ZCR8g)
+- [Coco York 360° 3D | Cuatro noches y una visita inesperada](https://www.youtube.com/watch?v=aNWC3ZmZ0T4)
 - [Curso de Vim desde cero #5: ventanas y líneas &lpar;:sp, Ctrl-w, 0 ^ $, Ctrl-r, ~, .&rpar;](https://www.youtube.com/watch?v=cFWQMfRdYwg)
 - [Curso de Vim desde cero #4: objetos de texto &lpar;ci&lpar; di&lpar; ci{ diw&rpar; y saltos &lpar;gg, G, %&rpar;](https://www.youtube.com/watch?v=ZuHc0iTWyAQ)
-- [Curso de Vim desde cero #3: buscar caracteres y borrar &lpar;f t ; , x r s, dt, cw&rpar;](https://www.youtube.com/watch?v=A8_h7qAmKGk)
-- [Curso de Vim desde cero #2: insertar, pegar y buscar &lpar;o O, p P, A I, / n N, *&rpar;](https://www.youtube.com/watch?v=ih4dbzk7DbI)
-- [Curso de Vim desde cero #1: modos y movimientos &lpar;h j k l, w b e, dd, yy, p&rpar;](https://www.youtube.com/watch?v=_KzKix_P4rU)
 <!-- YOUTUBE:END -->
 
 ## 🛠️ Recent Work
