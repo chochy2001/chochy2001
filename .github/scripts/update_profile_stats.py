@@ -9,6 +9,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -242,6 +243,20 @@ def has_private_token() -> bool:
     return bool(os.environ.get("PROFILE_STATS_TOKEN") or os.environ.get("GH_TOKEN"))
 
 
+RETRYABLE_HTTP_STATUS = {429, 502, 503, 504}
+MAX_API_ATTEMPTS = 3
+
+
+def _sleep_before_retry(retry_after: str | None, attempt: int) -> None:
+    delay = float(attempt + 1)
+    if retry_after:
+        try:
+            delay = max(delay, min(float(retry_after), 30.0))
+        except ValueError:
+            pass
+    time.sleep(delay)
+
+
 def api_request(path_or_url: str, token: str) -> tuple[Any, dict[str, str]]:
     url = path_or_url if path_or_url.startswith("http") else f"{API_ROOT}{path_or_url}"
     headers = {
@@ -252,17 +267,26 @@ def api_request(path_or_url: str, token: str) -> tuple[Any, dict[str, str]]:
     if token:
         headers["Authorization"] = f"Bearer {token}"
 
-    request = urllib.request.Request(url, headers=headers)
-    try:
-        with urllib.request.urlopen(request, timeout=30) as response:
-            data = response.read().decode("utf-8")
-            parsed = json.loads(data) if data else None
-            return parsed, {key.lower(): value for key, value in response.headers.items()}
-    except urllib.error.HTTPError as exc:
-        body = exc.read().decode("utf-8", errors="replace")
-        raise GitHubError(url, exc.code, body[:240]) from exc
-    except urllib.error.URLError as exc:
-        raise RuntimeError(f"{url} failed: {exc.reason}") from exc
+    for attempt in range(MAX_API_ATTEMPTS):
+        last_attempt = attempt == MAX_API_ATTEMPTS - 1
+        request = urllib.request.Request(url, headers=headers)
+        try:
+            with urllib.request.urlopen(request, timeout=30) as response:
+                data = response.read().decode("utf-8")
+                parsed = json.loads(data) if data else None
+                return parsed, {key.lower(): value for key, value in response.headers.items()}
+        except urllib.error.HTTPError as exc:
+            body = exc.read().decode("utf-8", errors="replace")
+            if exc.code in RETRYABLE_HTTP_STATUS and not last_attempt:
+                _sleep_before_retry(exc.headers.get("Retry-After") if exc.headers else None, attempt)
+                continue
+            raise GitHubError(url, exc.code, body[:240]) from exc
+        except urllib.error.URLError as exc:
+            if not last_attempt:
+                _sleep_before_retry(None, attempt)
+                continue
+            raise RuntimeError(f"{url} failed: {exc.reason}") from exc
+    raise RuntimeError(f"{url} failed: too many attempts")  # pragma: no cover
 
 
 def api_json(path_or_url: str, token: str) -> Any:
@@ -508,13 +532,11 @@ def fetch_accessible_repos(token: str) -> list[dict[str, Any]]:
     return list(repos.values())
 
 
-def fetch_repo_details(full_name: str, token: str) -> dict[str, Any] | None:
-    try:
-        repo = api_json(f"/repos/{full_name}", token)
-    except GitHubError as exc:
-        if exc.status in {401, 403, 404}:
-            return None
-        raise
+def fetch_repo_details(repo: dict[str, Any], token: str) -> dict[str, Any] | None:
+    # `repo` ya viene completo de fetch_accessible_repos (/users y /orgs
+    # devuelven el mismo objeto que GET /repos/{full_name}); solo faltan
+    # languages y contributors (#15: ~33 peticiones redundantes por corrida).
+    full_name = repo["full_name"]
 
     try:
         languages = api_json(repo["languages_url"], token) or {}
@@ -555,12 +577,13 @@ def collect(token: str) -> tuple[dict[str, list[dict[str, Any]]], list[str]]:
             if repo_matches(product, full_name):
                 matched_names[product_key(product)].add(full_name)
 
+    repos_by_name = {repo["full_name"]: repo for repo in repos}
     by_product: dict[str, list[dict[str, Any]]] = defaultdict(list)
     inaccessible: list[str] = []
     for product in PRODUCTS:
         key = product_key(product)
         for full_name in sorted(matched_names[key]):
-            details = fetch_repo_details(full_name, token)
+            details = fetch_repo_details(repos_by_name[full_name], token)
             if details:
                 by_product[key].append(details)
             else:
