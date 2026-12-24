@@ -419,7 +419,12 @@ def parse_course_config(source: str) -> list[dict[str, Any]]:
     export_index = source.find("export const courses")
     if export_index == -1:
         return []
-    array_start = source.find("[", export_index)
+    # El primer "[" tras el export puede ser la anotación de tipo
+    # (`Course[]`); el arreglo literal empieza tras el "=" de asignación (#13).
+    assign_index = source.find("=", export_index)
+    if assign_index == -1:
+        return []
+    array_start = source.find("[", assign_index)
     if array_start == -1:
         return []
     array_text = extract_balanced(source, array_start, "[", "]")
@@ -485,6 +490,15 @@ def load_courses(token: str) -> list[dict[str, Any]]:
     config_source = fetch_repo_file(COURSES_SOURCE_REPO, COURSES_CONFIG_PATH, token)
     locale_source = fetch_repo_file(COURSES_SOURCE_REPO, COURSES_LOCALE_PATH, token)
     courses = parse_course_config(config_source) if config_source else []
+    if config_source and not courses:
+        # Fuente presente pero sin cursos parseables: fallo cerrado en vez de
+        # publicar métricas sintéticas de respaldo en silencio (#13; el
+        # fail-open sin fuente es territorio de #10).
+        raise GitHubError(
+            f"{COURSES_SOURCE_REPO}:{COURSES_CONFIG_PATH}",
+            422,
+            "no produjo ningún curso",
+        )
     if not courses:
         courses = [dict(course) for course in COURSE_FALLBACKS]
     courses = apply_course_fallbacks(courses)
