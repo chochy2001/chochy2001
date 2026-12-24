@@ -31,7 +31,7 @@ Udemy courses built from years of hands-on programming, tooling, and design work
 <p>
   <a href="https://www.udemy.com/course/chochy_vim/?referralCode=E79B7EB4B6A5E52CD97D"><img align="left" width="170" src="https://capdesis.com/images/courses/curso_vim.webp" alt="Course thumbnail: VIM: Mejora tu velocidad para codificar" /></a>
   <strong>🎓 <a href="https://www.udemy.com/course/chochy_vim/?referralCode=E79B7EB4B6A5E52CD97D">VIM: Mejora tu velocidad para codificar</a></strong><br>
-  <sub>Udemy · Español · Intermedio · Gratis · ⭐ 4.23 · 1 estudiante</sub><br>
+  <sub>Udemy · Español · Intermedio · Gratis · ⭐ 4.20 · 7133 estudiantes</sub><br>
   Domina VIM, el editor de texto más potente y eficiente. Aprende atajos, comandos y técnicas avanzadas para multiplicar tu productividad al programar.<br>
   <a href="https://www.udemy.com/course/chochy_vim/?referralCode=E79B7EB4B6A5E52CD97D">Ver curso en Udemy</a>
 </p>
@@ -42,7 +42,7 @@ Udemy courses built from years of hands-on programming, tooling, and design work
 <p>
   <a href="https://www.udemy.com/course/programacion-go/?referralCode=414BED159CC7E73DFE03"><img align="left" width="170" src="https://capdesis.com/images/courses/curso_golang.webp" alt="Course thumbnail: Golang: De Principiante a Experto con Ejercicios Prácticos" /></a>
   <strong>🎓 <a href="https://www.udemy.com/course/programacion-go/?referralCode=414BED159CC7E73DFE03">Golang: De Principiante a Experto con Ejercicios Prácticos</a></strong><br>
-  <sub>Udemy · Español · Todos los niveles · US$ 24.99 · ⭐ 4.52</sub><br>
+  <sub>Udemy · Español · Todos los niveles · US$ 24.99 · ⭐ 4.50 · 4261 estudiantes</sub><br>
   Curso completo de Go (Golang) desde cero. Aprende programación concurrente, APIs REST, microservicios y más con ejercicios prácticos reales.<br>
   <a href="https://www.udemy.com/course/programacion-go/?referralCode=414BED159CC7E73DFE03">Ver curso en Udemy</a>
 </p>
@@ -53,7 +53,7 @@ Udemy courses built from years of hands-on programming, tooling, and design work
 <p>
   <a href="https://www.udemy.com/course/introduccion-a-adobe-photoshop-cc-2020-actualizado/?referralCode=B156AD3A3E7122C398DB"><img align="left" width="170" src="https://capdesis.com/images/courses/curso_photoshop.webp" alt="Course thumbnail: Introducción a Adobe Photoshop CC" /></a>
   <strong>🎓 <a href="https://www.udemy.com/course/introduccion-a-adobe-photoshop-cc-2020-actualizado/?referralCode=B156AD3A3E7122C398DB">Introducción a Adobe Photoshop CC</a></strong><br>
-  <sub>Udemy · Español · Principiante · US$ 89.99 · ⭐ 4.52</sub><br>
+  <sub>Udemy · Español · Principiante · US$ 89.99 · ⭐ 4.50 · 14218 estudiantes</sub><br>
   Aprende los fundamentos de Photoshop CC. Edición de imágenes, retoque fotográfico, diseño gráfico y creación de contenido visual profesional.<br>
   <a href="https://www.udemy.com/course/introduccion-a-adobe-photoshop-cc-2020-actualizado/?referralCode=B156AD3A3E7122C398DB">Ver curso en Udemy</a>
 </p>
@@ -64,7 +64,7 @@ Udemy courses built from years of hands-on programming, tooling, and design work
 <p>
   <a href="https://www.udemy.com/course/programacion-todosloslenguajes/?referralCode=3CD9F2EE23F4EAAFD5F0"><img align="left" width="170" src="https://capdesis.com/images/courses/curso_programacion_varios_lenguajes.webp" alt="Course thumbnail: Introducción a la Programación en Varios Lenguajes" /></a>
   <strong>🎓 <a href="https://www.udemy.com/course/programacion-todosloslenguajes/?referralCode=3CD9F2EE23F4EAAFD5F0">Introducción a la Programación en Varios Lenguajes</a></strong><br>
-  <sub>Udemy · Español · Principiante · Gratis · ⭐ 4.58 · 4 estudiantes</sub><br>
+  <sub>Udemy · Español · Principiante · Gratis · ⭐ 4.60 · 19445 estudiantes</sub><br>
   Curso introductorio perfecto para principiantes. Aprende conceptos fundamentales de programación usando múltiples lenguajes: Python, JavaScript, Java y más.<br>
   <a href="https://www.udemy.com/course/programacion-todosloslenguajes/?referralCode=3CD9F2EE23F4EAAFD5F0">Ver curso en Udemy</a>
 </p>
@@ -75,7 +75,7 @@ Udemy courses built from years of hands-on programming, tooling, and design work
 <p>
   <a href="https://www.udemy.com/course/git-y-github-desde-cero-a-experto/?referralCode=D1D66BA1BD00C54733FF"><img align="left" width="170" src="https://capdesis.com/images/courses/curso_git_github.webp" alt="Course thumbnail: Git y GitHub desde Cero a Experto" /></a>
   <strong>🎓 <a href="https://www.udemy.com/course/git-y-github-desde-cero-a-experto/?referralCode=D1D66BA1BD00C54733FF">Git y GitHub desde Cero a Experto</a></strong><br>
-  <sub>Udemy · Español · Todos los niveles · US$ 2.95 antes US$ 89.99 · ⭐ 4.51 · 5 estudiantes</sub><br>
+  <sub>Udemy · Español · Todos los niveles · US$ 2.95 antes US$ 89.99 · ⭐ 4.40 · 13200 estudiantes</sub><br>
   Domina Git y GitHub desde lo básico hasta técnicas avanzadas. Control de versiones, colaboración en equipo, flujos de trabajo profesionales y CI/CD.<br>
   <a href="https://www.udemy.com/course/git-y-github-desde-cero-a-experto/?referralCode=D1D66BA1BD00C54733FF">Ver curso en Udemy</a>
 </p>
@@ -86,7 +86,7 @@ Udemy courses built from years of hands-on programming, tooling, and design work
 <p>
   <a href="https://www.udemy.com/course/programacion_en_c_desde_cero_a_experto/?referralCode=D0CF1FABF59B2D29079B"><img align="left" width="170" src="https://capdesis.com/images/courses/curso_c.webp" alt="Course thumbnail: Programación en C de Cero a Experto con Estructuras de Datos" /></a>
   <strong>🎓 <a href="https://www.udemy.com/course/programacion_en_c_desde_cero_a_experto/?referralCode=D0CF1FABF59B2D29079B">Programación en C de Cero a Experto con Estructuras de Datos</a></strong><br>
-  <sub>Udemy · Español · Todos los niveles · US$ 17.92 antes US$ 89.99 · ⭐ 4.22 · 5 estudiantes</sub><br>
+  <sub>Udemy · Español · Todos los niveles · US$ 17.92 antes US$ 89.99 · ⭐ 4.30 · 13628 estudiantes</sub><br>
   Curso completo de lenguaje C y estructuras de datos. Aprende programación de sistemas, punteros, memoria dinámica y algoritmos fundamentales.<br>
   <a href="https://www.udemy.com/course/programacion_en_c_desde_cero_a_experto/?referralCode=D0CF1FABF59B2D29079B">Ver curso en Udemy</a>
 </p>
@@ -217,7 +217,7 @@ These stats are generated from selected `chochy2001` and `CAPDESIS` repositories
 <!-- PROFILE-STATS:START -->
 <!-- Generated by .github/scripts/update_profile_stats.py -->
 
-![tracked repos: 33](https://img.shields.io/badge/tracked%20repos-33-0f766e?style=flat-square) ![private: 27](https://img.shields.io/badge/private-27-7c3aed?style=flat-square) ![public: 6](https://img.shields.io/badge/public-6-0369a1?style=flat-square) ![stars: 6](https://img.shields.io/badge/stars-6-ca8a04?style=flat-square) ![forks: 0](https://img.shields.io/badge/forks-0-64748b?style=flat-square) ![tracked commits: 20773](https://img.shields.io/badge/tracked%20commits-20773-be123c?style=flat-square)
+![tracked repos: 33](https://img.shields.io/badge/tracked%20repos-33-0f766e?style=flat-square) ![private: 27](https://img.shields.io/badge/private-27-7c3aed?style=flat-square) ![public: 6](https://img.shields.io/badge/public-6-0369a1?style=flat-square) ![stars: 6](https://img.shields.io/badge/stars-6-ca8a04?style=flat-square) ![forks: 0](https://img.shields.io/badge/forks-0-64748b?style=flat-square) ![tracked commits: 20774](https://img.shields.io/badge/tracked%20commits-20774-be123c?style=flat-square)
 
 **Stack mix:** **Dart** 47% · **Go** 15% · **PHP** 13% · **JavaScript** 9% · **Python** 5% · **TypeScript** 4%
 
@@ -250,6 +250,7 @@ _Latest tracked repo update: Dec 24, 2026._
 <!-- PRIVATE-ACTIVITY:START -->
 <!-- Generated by .github/scripts/update_profile_stats.py -->
 
+- 🛠️ **CAPDESIS/capmenu** · private · updated Dec 24, 2026
 - 🛠️ **[CAPDESIS/omnimon](https://github.com/CAPDESIS/omnimon)** · public · updated Dec 24, 2026
 - 🛠️ **[CAPDESIS/jorgesalgadomiranda_landing](https://github.com/CAPDESIS/jorgesalgadomiranda_landing)** · public · updated Dec 24, 2026
 - 🛠️ **[CAPDESIS/jorgesalgadomiranda_landing](https://github.com/CAPDESIS/jorgesalgadomiranda_landing)** · public · updated Dec 24, 2026
@@ -258,7 +259,6 @@ _Latest tracked repo update: Dec 24, 2026._
 - 🛠️ **CAPDESIS/capinventory-landing** · private · updated Dec 24, 2026
 - 🛠️ **CAPDESIS/IngenieriaTracker-Meta** · private · updated Dec 24, 2026
 - 🛠️ **CAPDESIS/lo_mas_fresh** · private · updated Dec 24, 2026
-- 🛠️ **CAPDESIS/capmenu** · private · updated Dec 24, 2026
 - 🛠️ **CAPDESIS/CapLiving** · private · updated Dec 24, 2026
 
 <!-- PRIVATE-ACTIVITY:END -->
