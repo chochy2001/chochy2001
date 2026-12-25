@@ -101,7 +101,7 @@ PRODUCTS = [
         "summary": "Point of sale and retail management for small shops: inventory, sales, multi-location operations, backend, and owner dashboard.",
         "tags": ["Flutter", "Go", "POS", "Retail"],
         "links": [("Website", "https://captienda.com/")],
-        "match": [r"captienda", r"CapTienda", r"pos_backend"],
+        "match": [r"captienda", r"pos_backend"],
     },
     {
         "name": "OmniMon",
@@ -123,7 +123,7 @@ PRODUCTS = [
         "summary": "Company website, product infrastructure, landing pages, deployment operations, and shared product work.",
         "tags": ["Astro", "Automation", "Web", "Product ops"],
         "links": [("Website", "https://capdesis.com/")],
-        "match": [r"capdesisweb", r"capdesis.*landing"],
+        "match": [r"^capdesisweb", r"^capdesis.*landing"],
     },
     {
         "name": "Portfolio",
@@ -351,8 +351,24 @@ def product_key(product: dict[str, Any]) -> str:
 
 
 def repo_matches(product: dict[str, Any], full_name: str) -> bool:
-    normalized = full_name.lower()
-    return any(re.search(pattern, normalized) for pattern in product["match"])
+    # Se compara solo el nombre corto del repo, sin el prefijo `owner/`: un
+    # patron como `capdesis.*landing` casaba cualquier repo de la organizacion
+    # CAPDESIS cuyo nombre contuviera "landing" (#14).
+    short_name = full_name.split("/", 1)[-1]
+    return any(re.search(pattern, short_name, re.IGNORECASE) for pattern in product["match"])
+
+
+def unique_repos(by_product: dict[str, list[dict[str, Any]]]) -> list[dict[str, Any]]:
+    """Aplana los repos por producto contando cada `full_name` una sola vez."""
+    seen: set[str] = set()
+    repos: list[dict[str, Any]] = []
+    for product_repos in by_product.values():
+        for repo in product_repos:
+            if repo["full_name"] in seen:
+                continue
+            seen.add(repo["full_name"])
+            repos.append(repo)
+    return repos
 
 
 def decode_contents_file(file_payload: dict[str, Any]) -> str:
@@ -738,7 +754,7 @@ def render_courses(token: str) -> str:
 
 
 def render_stats(by_product: dict[str, list[dict[str, Any]]]) -> str:
-    repos = [repo for product_repos in by_product.values() for repo in product_repos]
+    repos = unique_repos(by_product)
     language_bytes = aggregate_language_bytes(repos)
     latest = max((repo_latest(repo) for repo in repos), default=None)
     total_private = sum(1 for repo in repos if repo["private"])
@@ -787,7 +803,7 @@ def render_stats(by_product: dict[str, list[dict[str, Any]]]) -> str:
 
 
 def render_activity(by_product: dict[str, list[dict[str, Any]]]) -> str:
-    repos = [repo for product_repos in by_product.values() for repo in product_repos]
+    repos = unique_repos(by_product)
     repos.sort(key=lambda repo: repo_latest(repo) or datetime.min.replace(tzinfo=timezone.utc), reverse=True)
 
     lines = [
