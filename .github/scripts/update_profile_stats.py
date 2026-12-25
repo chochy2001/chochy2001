@@ -101,7 +101,7 @@ PRODUCTS = [
         "summary": "Point of sale and retail management for small shops: inventory, sales, multi-location operations, backend, and owner dashboard.",
         "tags": ["Flutter", "Go", "POS", "Retail"],
         "links": [("Website", "https://captienda.com/")],
-        "match": [r"captienda", r"CapTienda", r"pos_backend"],
+        "match": [r"captienda", r"pos_backend"],
     },
     {
         "name": "OmniMon",
@@ -123,7 +123,7 @@ PRODUCTS = [
         "summary": "Company website, product infrastructure, landing pages, deployment operations, and shared product work.",
         "tags": ["Astro", "Automation", "Web", "Product ops"],
         "links": [("Website", "https://capdesis.com/")],
-        "match": [r"capdesisweb", r"capdesis.*landing"],
+        "match": [r"^capdesisweb", r"^capdesis.*landing"],
     },
     {
         "name": "Portfolio",
@@ -351,8 +351,24 @@ def product_key(product: dict[str, Any]) -> str:
 
 
 def repo_matches(product: dict[str, Any], full_name: str) -> bool:
-    normalized = full_name.lower()
-    return any(re.search(pattern, normalized) for pattern in product["match"])
+    # Se compara solo el nombre corto del repo, sin el prefijo `owner/`: un
+    # patron como `capdesis.*landing` casaba cualquier repo de la organizacion
+    # CAPDESIS cuyo nombre contuviera "landing" (#14).
+    short_name = full_name.split("/", 1)[-1]
+    return any(re.search(pattern, short_name, re.IGNORECASE) for pattern in product["match"])
+
+
+def unique_repos(by_product: dict[str, list[dict[str, Any]]]) -> list[dict[str, Any]]:
+    """Aplana los repos por producto contando cada `full_name` una sola vez."""
+    seen: set[str] = set()
+    repos: list[dict[str, Any]] = []
+    for product_repos in by_product.values():
+        for repo in product_repos:
+            if repo["full_name"] in seen:
+                continue
+            seen.add(repo["full_name"])
+            repos.append(repo)
+    return repos
 
 
 def decode_contents_file(file_payload: dict[str, Any]) -> str:
@@ -368,7 +384,10 @@ def fetch_repo_file(full_name: str, path: str, token: str) -> str | None:
     try:
         payload = api_json(f"/repos/{full_name}/contents/{quoted_path}", token)
     except GitHubError as exc:
-        if exc.status in {401, 403, 404}:
+        # 401/403 = token caducado, sin permiso o rate limit: fallar cerrado en
+        # vez de publicar los cursos de respaldo escritos a mano (#10). Solo un
+        # 404 (fichero ausente) devuelve None.
+        if exc.status == 404:
             return None
         raise
     if not isinstance(payload, dict):
@@ -510,21 +529,29 @@ def apply_course_fallbacks(courses: list[dict[str, Any]]) -> list[dict[str, Any]
     return hydrated
 
 
+def require_repo_file(full_name: str, path: str, token: str) -> str:
+    # GitHub responde 404 (no 403) cuando el token no ve un repo privado: con un
+    # token valido pero sin acceso a la organizacion las fuentes de repos dan 200
+    # solo con los publicos y el unico aviso es este 404. Fuente obligatoria:
+    # aborta nombrando repo y ruta en vez de publicar cursos de respaldo (#10).
+    source = fetch_repo_file(full_name, path, token)
+    if source is None:
+        raise GitHubError(f"{full_name}:{path}", 404, "required courses source not found or not accessible")
+    return source
+
+
 def load_courses(token: str) -> list[dict[str, Any]]:
-    config_source = fetch_repo_file(COURSES_SOURCE_REPO, COURSES_CONFIG_PATH, token)
-    locale_source = fetch_repo_file(COURSES_SOURCE_REPO, COURSES_LOCALE_PATH, token)
-    courses = parse_course_config(config_source) if config_source else []
-    if config_source and not courses:
+    config_source = require_repo_file(COURSES_SOURCE_REPO, COURSES_CONFIG_PATH, token)
+    locale_source = require_repo_file(COURSES_SOURCE_REPO, COURSES_LOCALE_PATH, token)
+    courses = parse_course_config(config_source)
+    if not courses:
         # Fuente presente pero sin cursos parseables: fallo cerrado en vez de
-        # publicar métricas sintéticas de respaldo en silencio (#13; el
-        # fail-open sin fuente es territorio de #10).
+        # publicar metricas sinteticas de respaldo en silencio (#13).
         raise GitHubError(
             f"{COURSES_SOURCE_REPO}:{COURSES_CONFIG_PATH}",
             422,
             "no produjo ningún curso",
         )
-    if not courses:
-        courses = [dict(course) for course in COURSE_FALLBACKS]
     courses = apply_course_fallbacks(courses)
     return merge_course_translations(courses, locale_source)
 
@@ -536,13 +563,15 @@ def fetch_accessible_repos(token: str) -> list[dict[str, Any]]:
         f"/orgs/{ORG}/repos?per_page=100&type=all&sort=updated",
     ]
     for source in sources:
-        try:
-            for repo in api_pages(source, token):
-                repos[repo["full_name"]] = repo
-        except GitHubError as exc:
-            if exc.status in {401, 403, 404}:
-                continue
-            raise
+        # Cualquier error de una fuente (401/403/404) aborta: con el token
+        # caducado ambas fuentes fallaban y la lista quedaba vacia, igual que
+        # un perfil sin repos (#10).
+        for repo in api_pages(source, token):
+            repos[repo["full_name"]] = repo
+    if not repos:
+        raise RuntimeError(
+            f"No accessible repositories for {GITHUB_USER} or {ORG}; refusing to rewrite README"
+        )
     return list(repos.values())
 
 
@@ -552,20 +581,24 @@ def fetch_repo_details(repo: dict[str, Any], token: str) -> dict[str, Any] | Non
     # languages y contributors (#15: ~33 peticiones redundantes por corrida).
     full_name = repo["full_name"]
 
+    # Solo un 404 marca el repo como inaccesible (main aborta con la lista).
+    # Cualquier otro GitHubError (401/403, o 429/5xx agotados los reintentos)
+    # se propaga: un token caducado o un limite de peticiones a mitad de corrida
+    # no puede publicar "0 commits" ni lenguajes vacios (#10). Un repo vacio
+    # responde 204 sin cuerpo y api_json devuelve None, de ahi los `or`.
     try:
         languages = api_json(repo["languages_url"], token) or {}
-    except GitHubError:
-        languages = {}
+        contributors = api_json(f"/repos/{full_name}/contributors?per_page=100&anon=false", token) or []
+    except GitHubError as exc:
+        if exc.status == 404:
+            return None
+        raise
 
     user_commits = 0
-    try:
-        contributors = api_json(f"/repos/{full_name}/contributors?per_page=100&anon=false", token) or []
-        if isinstance(contributors, list):
-            for contributor in contributors:
-                if contributor.get("login") == GITHUB_USER:
-                    user_commits += int(contributor.get("contributions") or 0)
-    except GitHubError:
-        user_commits = 0
+    if isinstance(contributors, list):
+        for contributor in contributors:
+            if contributor.get("login") == GITHUB_USER:
+                user_commits += int(contributor.get("contributions") or 0)
 
     return {
         "full_name": repo["full_name"],
@@ -738,7 +771,7 @@ def render_courses(token: str) -> str:
 
 
 def render_stats(by_product: dict[str, list[dict[str, Any]]]) -> str:
-    repos = [repo for product_repos in by_product.values() for repo in product_repos]
+    repos = unique_repos(by_product)
     language_bytes = aggregate_language_bytes(repos)
     latest = max((repo_latest(repo) for repo in repos), default=None)
     total_private = sum(1 for repo in repos if repo["private"])
@@ -787,7 +820,7 @@ def render_stats(by_product: dict[str, list[dict[str, Any]]]) -> str:
 
 
 def render_activity(by_product: dict[str, list[dict[str, Any]]]) -> str:
-    repos = [repo for product_repos in by_product.values() for repo in product_repos]
+    repos = unique_repos(by_product)
     repos.sort(key=lambda repo: repo_latest(repo) or datetime.min.replace(tzinfo=timezone.utc), reverse=True)
 
     lines = [
@@ -826,11 +859,10 @@ def main() -> int:
     readme = open(README_PATH, "r", encoding="utf-8").read()
     by_product, inaccessible = collect(token)
 
-    if inaccessible and os.environ.get("PROFILE_STATS_TOKEN"):
+    if inaccessible:
         raise RuntimeError("Could not access tracked private repos: " + ", ".join(inaccessible))
-    if inaccessible and not token:
-        print("Private repositories are not accessible. Leaving README unchanged until PROFILE_STATS_TOKEN is configured.")
-        return 0
+    if not any(by_product.values()):
+        raise RuntimeError("No tracked repos matched any product; refusing to publish zeroed stats")
 
     updated = readme
     updated = replace_block(updated, "apps", render_apps(by_product))
