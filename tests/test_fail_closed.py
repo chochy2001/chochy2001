@@ -47,6 +47,10 @@ COURSES_TS = """export const courses: Course[] = [
 ]
 """
 
+LOCALE_JSON = json.dumps(
+    {"services": {"courses": {"list": {"curso-uno": {"title": "Curso Uno Titulo", "description": "Descripcion uno"}}}}}
+)
+
 # Stub de la API de GitHub. SCENARIO llega por argv[1] (JSON): mapea un
 # prefijo de ruta a un codigo HTTP de error; sin entrada responde 200.
 DRIVER = r"""
@@ -93,6 +97,8 @@ def fake_urlopen(request, timeout=30):
     if "/contents/" in path:
         if path.endswith("courses.ts"):
             return Resp({"path": "courses.ts", "encoding": "base64", "content": scenario["courses_b64"]})
+        if path.endswith("es.json"):
+            return Resp({"path": "es.json", "encoding": "base64", "content": scenario["locale_b64"]})
         raise urllib.error.HTTPError(request.full_url, 404, "missing", None, io.BytesIO(b"{}"))
     if path.endswith("/languages"):
         return Resp({"Go": 100})
@@ -112,6 +118,7 @@ class FailClosedTest(unittest.TestCase):
             "user_repos": ["chochy2001/ingenieria-demo"] if user_repos is None else user_repos,
             "org_repos": [] if org_repos is None else org_repos,
             "courses_b64": base64.b64encode(COURSES_TS.encode()).decode(),
+            "locale_b64": base64.b64encode(LOCALE_JSON.encode()).decode(),
         }
         with tempfile.TemporaryDirectory() as tmp:
             readme = pathlib.Path(tmp) / "README.md"
@@ -161,6 +168,46 @@ class FailClosedTest(unittest.TestCase):
         proc, after = self.run_script(errors={"/repos/CAPDESIS/CapdesisWebLanding/contents/": 403})
         self.assert_fails_closed(proc, after)
 
+    def test_org_solo_con_repos_publicos_y_cursos_404_falla(self):
+        # Token valido que ya no ve los repos privados de la organizacion:
+        # las fuentes de repos responden 200 (solo publicos) y GitHub responde
+        # 404 (no 403) al leer los ficheros del repo privado de cursos.
+        proc, after = self.run_script(
+            user_repos=[],
+            org_repos=["CAPDESIS/omnimon"],
+            errors={"/repos/CAPDESIS/CapdesisWebLanding/contents/": 404},
+        )
+        self.assert_fails_closed(proc, after)
+        self.assertIn("CapdesisWebLanding", proc.stderr)
+        self.assertIn("src/config/courses.ts", proc.stderr)
+
+    def test_404_solo_en_el_fichero_de_idioma_falla(self):
+        proc, after = self.run_script(
+            errors={"/repos/CAPDESIS/CapdesisWebLanding/contents/src/i18n/locales/es.json": 404},
+        )
+        self.assert_fails_closed(proc, after)
+        self.assertIn("src/i18n/locales/es.json", proc.stderr)
+
+    def test_404_solo_en_la_config_de_cursos_falla(self):
+        proc, after = self.run_script(
+            errors={"/repos/CAPDESIS/CapdesisWebLanding/contents/src/config/courses.ts": 404},
+        )
+        self.assert_fails_closed(proc, after)
+        self.assertIn("src/config/courses.ts", proc.stderr)
+
+    def _detalle_falla(self, endpoint, status):
+        proc, after = self.run_script(
+            org_repos=["CAPDESIS/CapLiving"],
+            errors={f"/repos/CAPDESIS/CapLiving/{endpoint}": status},
+        )
+        self.assert_fails_closed(proc, after)
+
+    def test_detalles_de_un_repo_con_401_403_404_fallan(self):
+        for endpoint in ("contributors", "languages"):
+            for status in (401, 403, 404):
+                with self.subTest(endpoint=endpoint, status=status):
+                    self._detalle_falla(endpoint, status)
+
     def test_respuestas_validas_actualizan_el_readme(self):
         proc, after = self.run_script(org_repos=["CAPDESIS/CapLiving"])
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
@@ -168,6 +215,7 @@ class FailClosedTest(unittest.TestCase):
         self.assertIn("tracked repos: 2", after)
         self.assertIn("CAPDESIS/CapLiving", after)
         self.assertNotIn("old stats", after)
+        self.assertIn("Curso Uno Titulo", after)
 
     def test_sin_token_privado_no_toca_el_readme(self):
         proc, after = self.run_script(token="")

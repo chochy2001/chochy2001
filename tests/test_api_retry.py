@@ -116,5 +116,45 @@ class FetchRepoDetailsReuseTest(unittest.TestCase):
         self.assertEqual(details["stars"], 3)
 
 
+class FetchRepoDetailsErrorsTest(unittest.TestCase):
+    REPO = {
+        "full_name": "CAPDESIS/omnimon",
+        "html_url": "https://github.com/CAPDESIS/omnimon",
+        "private": True,
+        "languages_url": "https://api.github.com/repos/CAPDESIS/omnimon/languages",
+    }
+
+    def details_with(self, fake_api_json):
+        original = ups.api_json
+        ups.api_json = fake_api_json
+        try:
+            return ups.fetch_repo_details(dict(self.REPO), "token")
+        finally:
+            ups.api_json = original
+
+    def test_repo_vacio_204_sigue_valiendo(self):
+        details = self.details_with(lambda path, token: None)
+        self.assertEqual(details["languages"], {})
+        self.assertEqual(details["user_commits"], 0)
+
+    def test_404_marca_el_repo_como_inaccesible(self):
+        def fake(path, token):
+            raise ups.GitHubError(path, 404, "Not Found")
+
+        self.assertIsNone(self.details_with(fake))
+
+    def test_otros_errores_se_propagan(self):
+        for status in (401, 403, 429, 500):
+            for failing in ("/languages", "/contributors"):
+                with self.subTest(status=status, failing=failing):
+                    def fake(path, token, failing=failing, status=status):
+                        if failing in path:
+                            raise ups.GitHubError(path, status, "nope")
+                        return {} if failing == "/contributors" else []
+
+                    with self.assertRaises(ups.GitHubError):
+                        self.details_with(fake)
+
+
 if __name__ == "__main__":
     unittest.main()

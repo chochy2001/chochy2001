@@ -529,21 +529,29 @@ def apply_course_fallbacks(courses: list[dict[str, Any]]) -> list[dict[str, Any]
     return hydrated
 
 
+def require_repo_file(full_name: str, path: str, token: str) -> str:
+    # GitHub responde 404 (no 403) cuando el token no ve un repo privado: con un
+    # token valido pero sin acceso a la organizacion las fuentes de repos dan 200
+    # solo con los publicos y el unico aviso es este 404. Fuente obligatoria:
+    # aborta nombrando repo y ruta en vez de publicar cursos de respaldo (#10).
+    source = fetch_repo_file(full_name, path, token)
+    if source is None:
+        raise GitHubError(f"{full_name}:{path}", 404, "required courses source not found or not accessible")
+    return source
+
+
 def load_courses(token: str) -> list[dict[str, Any]]:
-    config_source = fetch_repo_file(COURSES_SOURCE_REPO, COURSES_CONFIG_PATH, token)
-    locale_source = fetch_repo_file(COURSES_SOURCE_REPO, COURSES_LOCALE_PATH, token)
-    courses = parse_course_config(config_source) if config_source else []
-    if config_source and not courses:
+    config_source = require_repo_file(COURSES_SOURCE_REPO, COURSES_CONFIG_PATH, token)
+    locale_source = require_repo_file(COURSES_SOURCE_REPO, COURSES_LOCALE_PATH, token)
+    courses = parse_course_config(config_source)
+    if not courses:
         # Fuente presente pero sin cursos parseables: fallo cerrado en vez de
-        # publicar métricas sintéticas de respaldo en silencio (#13; el
-        # fail-open sin fuente es territorio de #10).
+        # publicar metricas sinteticas de respaldo en silencio (#13).
         raise GitHubError(
             f"{COURSES_SOURCE_REPO}:{COURSES_CONFIG_PATH}",
             422,
             "no produjo ningún curso",
         )
-    if not courses:
-        courses = [dict(course) for course in COURSE_FALLBACKS]
     courses = apply_course_fallbacks(courses)
     return merge_course_translations(courses, locale_source)
 
@@ -573,20 +581,24 @@ def fetch_repo_details(repo: dict[str, Any], token: str) -> dict[str, Any] | Non
     # languages y contributors (#15: ~33 peticiones redundantes por corrida).
     full_name = repo["full_name"]
 
+    # Solo un 404 marca el repo como inaccesible (main aborta con la lista).
+    # Cualquier otro GitHubError (401/403, o 429/5xx agotados los reintentos)
+    # se propaga: un token caducado o un limite de peticiones a mitad de corrida
+    # no puede publicar "0 commits" ni lenguajes vacios (#10). Un repo vacio
+    # responde 204 sin cuerpo y api_json devuelve None, de ahi los `or`.
     try:
         languages = api_json(repo["languages_url"], token) or {}
-    except GitHubError:
-        languages = {}
+        contributors = api_json(f"/repos/{full_name}/contributors?per_page=100&anon=false", token) or []
+    except GitHubError as exc:
+        if exc.status == 404:
+            return None
+        raise
 
     user_commits = 0
-    try:
-        contributors = api_json(f"/repos/{full_name}/contributors?per_page=100&anon=false", token) or []
-        if isinstance(contributors, list):
-            for contributor in contributors:
-                if contributor.get("login") == GITHUB_USER:
-                    user_commits += int(contributor.get("contributions") or 0)
-    except GitHubError:
-        user_commits = 0
+    if isinstance(contributors, list):
+        for contributor in contributors:
+            if contributor.get("login") == GITHUB_USER:
+                user_commits += int(contributor.get("contributions") or 0)
 
     return {
         "full_name": repo["full_name"],
