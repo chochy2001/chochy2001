@@ -384,7 +384,10 @@ def fetch_repo_file(full_name: str, path: str, token: str) -> str | None:
     try:
         payload = api_json(f"/repos/{full_name}/contents/{quoted_path}", token)
     except GitHubError as exc:
-        if exc.status in {401, 403, 404}:
+        # 401/403 = token caducado, sin permiso o rate limit: fallar cerrado en
+        # vez de publicar los cursos de respaldo escritos a mano (#10). Solo un
+        # 404 (fichero ausente) devuelve None.
+        if exc.status == 404:
             return None
         raise
     if not isinstance(payload, dict):
@@ -552,13 +555,15 @@ def fetch_accessible_repos(token: str) -> list[dict[str, Any]]:
         f"/orgs/{ORG}/repos?per_page=100&type=all&sort=updated",
     ]
     for source in sources:
-        try:
-            for repo in api_pages(source, token):
-                repos[repo["full_name"]] = repo
-        except GitHubError as exc:
-            if exc.status in {401, 403, 404}:
-                continue
-            raise
+        # Cualquier error de una fuente (401/403/404) aborta: con el token
+        # caducado ambas fuentes fallaban y la lista quedaba vacia, igual que
+        # un perfil sin repos (#10).
+        for repo in api_pages(source, token):
+            repos[repo["full_name"]] = repo
+    if not repos:
+        raise RuntimeError(
+            f"No accessible repositories for {GITHUB_USER} or {ORG}; refusing to rewrite README"
+        )
     return list(repos.values())
 
 
@@ -842,11 +847,10 @@ def main() -> int:
     readme = open(README_PATH, "r", encoding="utf-8").read()
     by_product, inaccessible = collect(token)
 
-    if inaccessible and os.environ.get("PROFILE_STATS_TOKEN"):
+    if inaccessible:
         raise RuntimeError("Could not access tracked private repos: " + ", ".join(inaccessible))
-    if inaccessible and not token:
-        print("Private repositories are not accessible. Leaving README unchanged until PROFILE_STATS_TOKEN is configured.")
-        return 0
+    if not any(by_product.values()):
+        raise RuntimeError("No tracked repos matched any product; refusing to publish zeroed stats")
 
     updated = readme
     updated = replace_block(updated, "apps", render_apps(by_product))
