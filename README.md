@@ -252,6 +252,7 @@ _Latest tracked repo update: Dec 30, 2026._
 
 - 🛠️ **CAPDESIS/formulaeapps** · private · updated Dec 30, 2026
 - 🛠️ **CAPDESIS/CapmenuBack** · private · updated Dec 30, 2026
+- 🛠️ **CAPDESIS/capmenu** · private · updated Dec 30, 2026
 - 🛠️ **CAPDESIS/IngenieriaTracker-Meta** · private · updated Dec 30, 2026
 - 🛠️ **CAPDESIS/CapdesisWebLanding** · private · updated Dec 30, 2026
 - 🛠️ **CAPDESIS/CapLiving** · private · updated Dec 30, 2026
@@ -259,6 +260,5 @@ _Latest tracked repo update: Dec 30, 2026._
 - 🛠️ **[CAPDESIS/omnimon](https://github.com/CAPDESIS/omnimon)** · public · updated Dec 29, 2026
 - 🛠️ **CAPDESIS/ingetracker-community-core** · private · updated Dec 29, 2026
 - 🛠️ **[CAPDESIS/jorgesalgadomiranda_landing](https://github.com/CAPDESIS/jorgesalgadomiranda_landing)** · public · updated Dec 29, 2026
-- 🛠️ **CAPDESIS/capmenu** · private · updated Dec 29, 2026
 
 <!-- PRIVATE-ACTIVITY:END -->
