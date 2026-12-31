@@ -130,7 +130,7 @@ PRODUCTS = [
         "emoji": "👨‍💻",
         "status": "ACTIVE",
         "status_color": "0f766e",
-        "icon": "https://jorgesalgadomiranda.com/og.png",
+        "icon": "https://jorgesalgadomiranda.com/favicon.svg",
         "summary": "Personal site for my professional work, products, courses, and contact links.",
         "tags": ["Personal site", "Projects", "Courses", "Contact"],
         "links": [("Website", "https://jorgesalgadomiranda.com/")],

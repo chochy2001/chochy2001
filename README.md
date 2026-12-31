@@ -200,7 +200,7 @@ specification and release documentation.
 ---
 
 <p>
-  <img align="left" width="58" height="58" src="https://jorgesalgadomiranda.com/og.png" alt="Portfolio icon" />
+  <img align="left" width="58" height="58" src="https://jorgesalgadomiranda.com/favicon.svg" alt="Portfolio icon" />
   <strong>👨‍💻 Portfolio</strong> <img alt="ACTIVE" src="https://img.shields.io/badge/ACTIVE-0f766e?style=flat-square&labelColor=111827"><br>
   <strong>Stack:</strong> Personal site · Projects · Courses · Contact<br>
   Personal site for my professional work, products, courses, and contact links.<br>
